@@ -2,7 +2,7 @@
 
 Estimate the CO2 emissions of a flight in the browser. Search airports, add stopovers, choose aircraft type, cabin class, load factor and passengers, then review a dashboard and an emissions report you can export to Excel.
 
-Live: https://emission-calculator.vercel.app
+Live: https://emission-calculator-three.vercel.app
 
 ## Features
 
