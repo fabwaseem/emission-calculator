@@ -1,50 +1,35 @@
-# React + TypeScript + Vite
+# Flight Emission Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Estimate the CO2 emissions of a flight in the browser. Search airports, add stopovers, choose aircraft type, cabin class, load factor and passengers, then review a dashboard and an emissions report you can export to Excel.
 
-Currently, two official plugins are available:
+Live: https://emission-calculator.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Airport search with fuzzy matching (Fuse.js) over the public Algolia airports dataset, with recent searches kept in local storage
+- Multi-leg routes with stopovers; distance is the great-circle (haversine) distance of each leg
+- Emissions per passenger, total and round trip, with a breakdown of base emissions and the cabin-class and load-factor adjustments
+- Dashboard and emissions report tabs, with export to `.xlsx`
+- Everything runs client-side; there is no backend
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## How it is calculated
 
-- Configure the top-level `parserOptions` property like this:
+Distance times a per-kilometre factor by aircraft type (regional, narrow-body, wide-body), scaled by a cabin-class multiplier (economy, premium, business, first) and adjusted for load factor against a 70% baseline. The factors live in `src/components/CO2Calculator.tsx`. They are simplified planning figures, not an audited methodology, so use the output as an estimate.
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Tech stack
+
+React 18, TypeScript, Vite, Tailwind CSS, Radix UI, Fuse.js, SheetJS (xlsx).
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## License
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+MIT, see [LICENSE](LICENSE).
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+Built by [Waseem Anjum](https://fabwaseem.com).
